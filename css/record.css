@@ -1,0 +1,186 @@
+/* ===== 全体 ===== */
+main {
+  margin-top: 8rem;
+  padding-bottom: 4rem;
+  text-align: center;
+}
+
+/* ===== ログ選択エリア ===== */
+.training_log_container {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  justify-items: center; /* ★ 中央揃え */
+}
+
+.training_log {
+  width: 100%;
+  max-width: 350px; /* ★ 真ん中にまとまる */
+  display: flex;
+  flex-direction: column;
+}
+
+.training_log label {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.training_log select {
+  padding: 0.7rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+/* ===== 今日の記録 ===== */
+.today_list { margin: 1.5rem 0; }
+
+.today_flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* ★ カード中央揃え */
+  gap: 1rem;
+}
+
+.record_card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  max-width: 500px;
+
+  padding: 1rem;
+  background: #f8f8f8;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+
+/* 左側テキスト */
+.card_left {
+  flex: 1;
+  min-width: 200px;
+}
+
+.card_left p { margin: 3px 0; }
+
+.menu_name {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.memo {
+  color: #444;
+  font-size: 0.9rem;
+}
+
+/* 時間 */
+.card_right {
+  text-align: right;
+  min-width: 80px;
+}
+
+/* ===== アコーディオン ===== */
+.accordion_title {
+  cursor: pointer;
+  background: #dfeaff;
+  padding: 12px 15px;
+  border-radius: 6px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow {
+  transition: transform 0.25s ease;
+}
+
+.accordion_title.open .arrow {
+  transform: rotate(180deg);
+}
+
+.accordion_content {
+  display: none;
+  margin-top: 10px;
+}
+
+/* ===== 入力エリア ===== */
+#input_area {
+  width: 95%;
+  max-width: 600px;
+
+  margin: 2rem auto;
+  padding: 1.5rem;
+
+  background: #f9f9f9;
+  border-radius: 1rem;
+  box-shadow: 0 0.2rem 1rem rgba(0,0,0,0.1);
+}
+
+#input_area h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+/*フォーム共通*/
+.form label {
+  display: block;
+  font-weight: bold;
+  margin: 1rem 0 0.4rem;
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 0.6rem;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.form textarea {
+  min-height: 6rem;
+}
+
+/* ボタン */
+.form button {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+/* ===== スマホ(600px以下) ===== */
+@media (max-width: 600px) {
+
+  .training_log_container {
+    grid-template-columns: 1fr;
+    justify-items: center; /* ★ 中央 */
+  }
+
+  .training_log {
+    max-width: 300px; /* ★ ちょうどいい幅 */
+  }
+
+  .record_card {
+    max-width: 350px;
+    margin: 0 auto; /* ★ カード自体も中央 */
+  }
+
+  #input_area {
+    padding: 1rem;
+    max-width: 380px;
+  }
+}

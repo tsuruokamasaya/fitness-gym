@@ -1,0 +1,67 @@
+img{
+  width:100%;
+  height:auto;
+}
+
+#about,
+#service,
+#information{
+  text-align: center;
+}
+#about_grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+#family_service{
+  display: grid;
+  max-width:80%;
+  margin:0 auto;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap:1rem;
+}
+
+#information-flex{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+}
+
+/* spレイアウトーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー */
+@media (max-width: 768px) {
+  /* ABOUT GRIDを1列に */
+  #about_grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  /* FAMILY SERVICEを2列に（必要に応じて1列も可） */
+  #family_service {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  /* INFORMATION FLEXも1列に */
+  #information-flex {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  /* imgはliやfigure幅に合わせる */
+  #about_grid img,
+  #family_service img,
+  #information-flex img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* 各セクションのテキスト中央寄せ（念のため） */
+  #about,
+  #service,
+  #information {
+    text-align: center;
+  }
+}

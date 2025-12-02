@@ -1,0 +1,29 @@
+.register{
+    padding:1rem;
+    max-width:60%;
+    margin: 5rem auto;
+}
+
+h1{
+    text-align:center;
+}
+form{
+    padding:2rem;
+    border:2px dashed #ffffff; 
+    text-align:center;
+}
+
+.error{
+    text-align: center;
+    color:red;
+}
+
+@media(max-width:768px){
+    .register{
+    max-width:100%;
+    }
+
+    form{
+        margin-top:2rem;
+    }
+}

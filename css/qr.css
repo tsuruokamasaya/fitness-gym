@@ -1,0 +1,28 @@
+main{
+    margin-top:8rem;
+}
+
+/* QRコードラッパー */
+.qr {
+    display: flex;               /* Flexboxで配置 */
+    justify-content: center;     /* 横中央 */
+    align-items: center;         /* 縦中央 */
+    height: 50vh;                /* 高さを画面の60%に調整（必要に応じて変更可） */
+    margin: 0 auto;
+}
+
+/* QRコード自体 */
+#qrcode {
+    display: block;              /* canvasの中央寄せに必要 */
+    margin: 0 auto;
+}
+
+/* 見出しの中央寄せ */
+h2 {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+p {
+    text-align: center;
+}

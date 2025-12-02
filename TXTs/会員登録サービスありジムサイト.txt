@@ -1,0 +1,46 @@
+会員登録サービスありジムサイト
+
+includesには共有で読み込むファイルを入れる
+脆弱性に対する対策として、
+・ＳＱＬインジェクション対策
+・パスワードのハッシュ化
+を設定。UXを損なわないように、最低限の対策に絞る。
+ユーザーは基本ｓｐで触るので、ｓｐ版のデザインに注力
+・参考サイト...FIT 365
+
+★ログイン前後で、
+単純なジムのサイトと、ヘルスチェック＆会員証サイト＆トレーニング記録ができるサイト、という
+二面性を持つ。
+
+public/
+├─ index.php         ← 非会員向けトップ
+├─ login.php         ← 会員ログイン
+├─ register.php      ← 新規登録
+└─ members/          ← ログイン後はここに入れる
+     ├─ dashboard.php   ← マイページ
+     ├─ qr.php          ← 入店用QRコード表示
+     ├─ record.php      ← トレーニング記録
+
+ユーザーズ　テーブル
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,     
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+
+トレ記録テーブル
+     CREATE TABLE training_records (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    training_name VARCHAR(255) NOT NULL,
+    weight DECIMAL(5,1),
+    reps INT,
+    sets INT,
+    memo TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
